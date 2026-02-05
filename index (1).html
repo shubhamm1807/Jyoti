@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.18);
+      padding: 28px 20px;
+      border-radius: 22px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      max-width: 360px;
+      width: 90%;
+      z-index: 2;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    h2 { font-size: 20px; margin-bottom: 14px; font-weight: 500; }
+    p  { font-size: 16px; margin-bottom: 12px; }
+
+    .heart {
+      font-size: 42px;
+      animation: beat 1s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes beat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 16px;
+      margin: 8px;
+      cursor: pointer;
+      background: #ff2d55;
+      color: #fff;
+    }
+
+    .no {
+      background: #fff;
+      color: #ff2d55;
+      position: relative;
+    }
+
+    .options button {
+      background: rgba(255,255,255,0.95);
+      color: #ff2d55;
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      margin: 8px 0 14px;
+      font-size: 15px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .signature {
+      margin-top: 16px;
+      font-size: 14px;
+      opacity: 0.85;
+      font-style: italic;
+    }
+
+    .fade-out {
+      animation: fadeOut 3s ease forwards;
+    }
+
+    @keyframes fadeOut {
+      0%   { opacity: 1; }
+      70%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_55c5c1b9b7.mp3?filename=romantic-piano-ambient-12684.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <div class="heart">❤️</div>
+  <h1>Jyoti Sharma</h1>
+  <h2>Will you be my Valentine?</h2>
+  <p>I promise smiles, laughter & moments worth remembering ✨</p>
+
+  <button onclick="showOptions()">Yes 💖</button>
+  <button class="no" onclick="moveNo()">No 🙈</button>
+</div>
+
+<script>
+  let finalData = {};
+
+  function showOptions() {
+    document.getElementById("music").play();
+
+    document.getElementById("card").innerHTML = `
+      <div class="heart">❤️</div>
+      <h2>What should we do on Valentine’s? 💕</h2>
+      <div class="options">
+        <button onclick="details('Romantic Dinner 🍽️')">Romantic Dinner 🍽️</button>
+        <button onclick="details('Movie Date 🎬')">Movie Date 🎬</button>
+        <button onclick="details('Surprise Me 😍')">Surprise Me 😍</button>
+      </div>
+    `;
+  }
+
+  function details(choice) {
+    finalData.plan = choice;
+
+    document.getElementById("card").innerHTML = `
+      <div class="heart">❤️</div>
+      <h2>Just one more step 💌</h2>
+      <p><strong>Plan:</strong> ${choice}</p>
+      <input id="place" placeholder="Favorite place (Your café ☕)" />
+      <input id="datetime" type="datetime-local" />
+      <button onclick="finalScreen()">Confirm 💖</button>
+    `;
+  }
+
+  function finalScreen() {
+    finalData.place =
+      document.getElementById("place").value || "Anywhere with you 💕";
+    finalData.time =
+      document.getElementById("datetime").value || "Valentine’s Day";
+
+    launchConfetti();
+
+    document.getElementById("card").innerHTML = `
+      <div class="heart">❤️</div>
+      <h1>Save This Moment</h1>
+      <p>This memory is now part of our story 💕</p>
+      <p><strong>${finalData.plan}</strong></p>
+      <p>${finalData.place}</p>
+      <p>${finalData.time}</p>
+      <div style="font-size:36px;">❤️❤️❤️</div>
+      <p style="font-size:14px; opacity:0.85;">Take a screenshot to keep this forever 📸</p>
+      <div class="signature">— Yours, Shubham Jain</div>
+    `;
+
+    setTimeout(() => {
+      document.getElementById("card").classList.add("fade-out");
+    }, 4000);
+  }
+
+  function moveNo() {
+    const btn = document.querySelector('.no');
+    btn.style.transform =
+      `translate(${Math.random()*160-80}px, ${Math.random()*160-80}px)`;
+  }
+
+  function launchConfetti() {
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background =
+        `hsl(${Math.random()*360},100%,80%)`;
+      c.style.animationDuration =
+        Math.random() * 2 + 2 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
